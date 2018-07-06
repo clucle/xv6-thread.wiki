@@ -84,7 +84,7 @@ struct {
 
 ### 3.1 MLFQ
 
-![mlfq](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj2/1.png)
+![mlfq](https://github.com/clucle/xv6-thread/raw/master/resource/proj2/1.png)
 
 #### 3.1.1 `check_down_priority()`
 
@@ -202,7 +202,7 @@ boost(void)
 <br>
 ### 3.2 Stride Scheduling
 
-![mlfq](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj2/2.png)
+![mlfq](https://github.com/clucle/xv6-thread/raw/master/resource/proj2/2.png)
 
 #### 3.2.1 stride scheduling with min heap priority queue
 
@@ -299,7 +299,7 @@ set_cpu_share(int tickets)
 
 #### 3.3.1 scheduler flow
 
-![mlfq](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj2/3.png)
+![mlfq](https://github.com/clucle/xv6-thread/raw/master/resource/proj2/3.png)
 
 When process allocating, It has `MLFQ` type 
 
@@ -375,6 +375,6 @@ exit(void)
 <br>
 ## 4. result
 
-![mlfq](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj2/4.png)
+![mlfq](https://github.com/clucle/xv6-thread/raw/master/resource/proj2/4.png)
 
 
