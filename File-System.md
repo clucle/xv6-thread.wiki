@@ -53,8 +53,8 @@ struct inode {
 `bmap` 파일이 필요로 하는 블록의 사이즈가 커질때, 블록이 없으면 블록을 할당해주고, 주소를 잡아준다. 실제 데이터가 있는 곳으로 부터 업데이트를 해주고 주소를 가리키는 곳을 업데이트 해야한다. inode의 13번째 주소에 Double Indirect를, 14번째 주소에 Triple Indirect를 지정하였다.
 
 `itrunc` 파일이 더이상 블록을 사용하지 않을때, bmap에서 할당해주었던 블록들을 free시켜주었다.
-![implement](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj4/implement4-1.png)
+![implement](https://github.com/clucle/xv6-thread/raw/master/resource/proj4/implement4-1.png)
 
 ## 3 Result
 huge file (16MB)를 만들고 지우는데, 메모리 leak이 일어나지 않고, 잘 수행되었다.
-![result](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj4/result4-1.png)
+![result](https://github.com/clucle/xv6-thread/raw/master/resource/proj4/result4-1.png)
