@@ -71,15 +71,15 @@ cpu에서 tickets를 share 할 때 메인 쓰레드가 전체 티켓을 보관�
 ## 2.1 `thread_create()`
 kernel 수준의 thread를 만들기 때문에 process를 하나 새로 생성한다. 새로 생성한 프로세스의 main_thread를 호출한 thread로 만들어주고, thread가 stride라면 tickets을 share해준다. main_thread의 file descriptor를 복사해준다. main_thread에서 hasThread에 tid를 맞춰 할당한다.
 새로 생성한 thread에게 stack공간을 새로 잡아주고 sp를 새로 할당한 stack에 넣어주고 시작지점을 start_routine에 넣어주고 state를 RUNNABLE로 수정한다.
-![thread_create](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/thread_create.png)
+![thread_create](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/thread_create.png)
 
 ## 2.2 `thread_exit()`
 현재 쓰레드의 main_thread가 내 프로세스인지 확인하고 내 프로세스가 main_thread라면 그냥 `exit()`를 호출한다. 아닐 시에 join에서 필요한 값을 main_thread에선 사용하지 않는 maxtid에 저장하고, stride라면 stride queue에서 제거하고, tickets를 남은 thread에게 share한다. 그리고 상태를 좀비로 만들고 다른 쓰레드를 깨우고 다른 프로세스로 switch한뒤, join을 기다린다.
-![thread_exit](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/thread_exit.png)
+![thread_exit](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/thread_exit.png)
 
 ## 2.3 `thread_join()`
 ptable을 순회하면서 내가 찾는 쓰레드가 있는지 찾는다. 없으면 return -1로 실패, 있다면 찾는 쓰레드가 종료되었는지 (state가 ZOMBIE) 확인한다. 만약 **ZOMBIE라면** exit에서 maxtid에 저장한 값을 return 값으로 저장하고, zombie 쓰레드를 초기화해준다 (UNUSED, kfree). 만약 **ZOMBIE가 아니라면** 아직 끝나지 않은 상태이므로, sleep을 하고있는다. exit에서 다른 쓰레드를 깨울 때 깨어날 것이다.
-![thread_join](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/thread_join.png)
+![thread_join](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/thread_join.png)
 
 <br>
 <hr>
@@ -88,15 +88,15 @@ LWP를 구현하기 위해서 수정한 함수들 설명
 
 ### 3.1 `growproc()`
 process 의 heap을 공유하기 때문에 하나의 process 의 sz가 아닌, main_thread의 heap 을 늘리거나 줄이고, heap 값을 return 하도록 수정
-![growproc](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/growproc.png)
+![growproc](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/growproc.png)
 
 ### 3.2 `fork()`
 기존에 사용하던 stack을 main_thread의 stack으로 설정하고 userstack을 그 아래부터 새로 쌓는다.
-![fork](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/fork.png)
+![fork](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/fork.png)
 
 ### 3.3 `exit()`
 프로세스가 종료되면 pgdir을 공유하는 모든 쓰레드가 함께 exit되도록 수정. dealloc thread를 활용한다.
-![exit](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/exit.png)
+![exit](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/exit.png)
 
 ### 3.4 `wait()`
 내가 메인쓰레드가 아닌데, 나와 내 부모 모두 좀비라면 process를 죽인다. fork와 thread가 중첩으로 쌓일 때 예외처리
@@ -185,9 +185,9 @@ thread중 하나가 `exit()`이 되었을 때, sleep중인 thread까지도 잘 �
 `share_tickets`를 활용해서 쓰레드와 관련된 명령이 들어올 시에 티켓을 나눠주었다.
 
 **forktest  추가하였습니다.**
-![result1](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/result1.png)
-![result2](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/result2.png)
-![result3](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/result3.png)
+![result1](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/result1.png)
+![result2](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/result2.png)
+![result3](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/result3.png)
 
 <br>
 <hr>
@@ -195,10 +195,10 @@ thread중 하나가 `exit()`이 되었을 때, sleep중인 thread까지도 잘 �
 아니 인간적으로 멀티쓰레드 돌리는데 쓰레드중 하나 종료되서 다 종료하고 있는데 그중에 하나가 allocproc만 해놓고 아무것도 설정 안해놓은채로 종료대버려서 embryo로 남아버려서 테스트를 5번정도 돌리면 그중에 한번 터지는걸 찾는건 너무 어려웠다. 심지어 찾았는데 어떻게 해결할지도 너무어려웠다.
 고민의 흔적
 ![think]
-(https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/think.jpeg)
+(https://github.com/clucle/xv6-thread/raw/master/resource/proj3/think.jpeg)
 
 암튼 잘 해결되서 기분이 좋다 ㅎ
 
 그리고 대망의 20번 연속 test 돌리기 성공
-![result4](https://hconnect.hanyang.ac.kr/2018_ELE3021_12783/2018_ELE3021_2014005123/raw/master/resource/proj3/result4.png)
+![result4](https://github.com/clucle/xv6-thread/raw/master/resource/proj3/result4.png)
 
