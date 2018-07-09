@@ -1,1 +1,1 @@
-Welcome to the xv6-thread wiki!
+2018 3학년 1학기 운영체제 과목 수강
